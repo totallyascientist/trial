@@ -18,14 +18,14 @@ export default function MediaKit() {
 
       <section className="media-kit-cover">
         <div className="media-kit-cover-top">
-          <span>T.A.S. / TOTALLY A SCIENTIST</span>
+          <span>TOTALLY A SCIENTIST</span>
           <span>CREATOR PROFILE · {new Date().getFullYear()}</span>
         </div>
 
         <div className="media-kit-cover-main">
           <Eyebrow>INDEPENDENT CULTURE MEDIA / SINGAPORE</Eyebrow>
           <h1>
-            WHERE K-POP
+            WHERE KPOP
             <br />
             MEETS <em>MOTORSPORT.</em>
           </h1>
