@@ -802,6 +802,60 @@ footer .autograph {
 }
 
 
+/* =========================================
+   VOTING PAGE - SHARED T.A.S. LAYOUT FIXES
+========================================= */
+
+/* Ensure the hidden mobile menu is actually hidden.
+   Important because .menu-overlay uses display:flex. */
+.menu-overlay[hidden] {
+  display: none !important;
+}
+
+/* Account for the fixed header */
+#main {
+  padding-top: 78px;
+}
+
+/* Keep the mobile menu above everything */
+.menu-overlay {
+  z-index: 9999;
+}
+
+/* Footer logo image sizing */
+.footer-logo img {
+  display: block;
+  width: 100px;
+  height: 65px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* Prevent footer legal text from becoming oversized */
+.footer-legal {
+  font-size: 10px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 899px) {
+  #main {
+    padding-top: 70px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-legal {
+    font-size: 9px;
+    line-height: 1.7;
+  }
+
+  .footer-legal > span:nth-child(2) {
+    overflow-wrap: anywhere;
+  }
+}
+
+
+
 
 
 
