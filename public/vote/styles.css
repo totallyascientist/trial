@@ -855,7 +855,63 @@ footer .autograph {
 }
 
 
+/* =========================================
+   GLOBAL FONT ASSIGNMENTS
+========================================= */
 
+/* Default body font */
+body {
+  font-family: '0arame', Arial, sans-serif;
+}
+
+/* HEADER */
+.site-header,
+.site-nav a,
+.desktop-nav a,
+.mobile-nav a,
+.nav-link,
+.nav-dropdown-menu a,
+.header-cta,
+.menu-trigger,
+.menu-overlay,
+.menu-item,
+.menu-close {
+  font-family: '0arame', sans-serif;
+}
+
+/* HEADER WORDMARK */
+.site-logo,
+.site-title {
+  font-family: 'Integral', sans-serif;
+}
+
+/* FOOTER */
+.site-footer,
+.site-footer a,
+.site-footer span,
+.site-footer p,
+.site-footer small,
+.footer-tagline,
+.footer-links a,
+.footer-socials a,
+.footer-bottom,
+.footer-legal,
+.footer-col {
+  font-family: '0arame', sans-serif;
+}
+
+/* FOOTER LOGO */
+.footer-logo {
+  font-family: 'Integral', sans-serif;
+}
+
+/* F1 FONT */
+#voteBtn,
+#countdown,
+#towerCountdownSimple,
+.vote-intro h2 {
+  font-family: 'F1', sans-serif;
+}
 
 
 
