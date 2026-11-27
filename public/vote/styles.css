@@ -1115,7 +1115,7 @@ body {
   padding: 12px 17px;
 
   color: var(--tas-white);
-  border: 1px solid rgba(181,31,50,0.7);
+  border: 1px solid rgba(73,192,236,0.7);
 
   transition:
     background 180ms ease,
@@ -1124,13 +1124,13 @@ body {
 }
 
 .desktop-nav .header-cta span {
-  color: var(--tas-red);
+  color: var(--tas-cyan);
   font-size: 15px;
 }
 
 .desktop-nav .header-cta:hover {
-  background: var(--tas-red);
-  border-color: var(--tas-red);
+  background: var(--tas-cyan);
+  border-color: var(--tas-cyan);
   color: white;
 }
 
@@ -1162,7 +1162,7 @@ body {
 }
 
 .menu-trigger:hover {
-  border-color: var(--tas-red);
+  border-color: var(--tas-cyan);
   color: white;
 }
 
@@ -1265,7 +1265,7 @@ body {
 }
 
 .menu-item:hover {
-  color: var(--tas-red-hover);
+  color: var(--tas-cyan-hover);
 }
 
 .menu-index {
@@ -1275,7 +1275,7 @@ body {
 
 .menu-arrow {
   justify-self: end;
-  color: var(--tas-red);
+  color: var(--tas-cyan);
 }
 
 /* Bottom section */
@@ -1300,7 +1300,7 @@ body {
 }
 
 .menu-bottom a:hover {
-  color: var(--tas-red-hover);
+  color: var(--tas-cyan-hover);
 }
 
 
@@ -1380,7 +1380,7 @@ body {
 }
 
 .footer-col a:hover {
-  color: var(--tas-red-hover);
+  color: var(--tas-cyan-hover);
 }
 
 /* Footer statement */
@@ -1428,12 +1428,12 @@ body {
 }
 
 .footer-legal a:hover {
-  color: var(--tas-red-hover);
+  color: var(--tas-cyan-hover);
 }
 
 .legal-dot {
   padding: 0 6px;
-  color: var(--tas-red);
+  color: var(--cyan-red);
 }
 
 
