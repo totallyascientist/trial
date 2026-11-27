@@ -951,8 +951,8 @@ body {
   --tas-grey: #999999;
   --tas-muted: #666666;
   --tas-line: rgba(255,255,255,0.13);
-  --tas-red: #b51f32;
-  --tas-red-hover: #e02b40;
+  --tas-cyan: #49c0ec;
+  --tas-cyan-hover: #78d8fa;
 }
 
 body {
