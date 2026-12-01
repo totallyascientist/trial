@@ -6,34 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const shareBtn = document.getElementById('shareBtn');
   
   const drivers = [
-    'jay',
-    'jungwon',
-    'tzuyu',
-    'sana',
-    'winter',
-    'ning ning',
-    'jungkook',
-    'jimin',
-    'rose',
-    'lisa',
-    'anna',
-    'ella',
-    'ahyeon',
-    'chiquita',
-    'sullyoon',
-    'jiwoo',
-    'chaewon',
-    'yunjin',
-    'wonyoung',
-    'yujin',
-    'bang chan',
-    'felix'
+    'jay','jungwon','tzuyu','sana','winter','ning ning','jungkook','jimin',
+    'rose','lisa','anna','ella','ahyeon','chiquita','sullyoon','jiwoo',
+    'chaewon','yunjin','wonyoung','yujin', 'bang chan', 'felix'
   ];
-
-  // Convert display names into image filenames
-  function driverFile(name) {
-    return name.toLowerCase();
-  }
   
   let selected = null;
   
@@ -42,31 +18,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const towerCountdown = document.getElementById('towerCountdown');
   const towerData = document.getElementById('towerData');
   
-/* GRID */
-drivers.forEach(name => {
-  const d = document.createElement('div');
-  d.className = 'card';
-
-  const img = document.createElement('img');
-  img.src = `media/driver-photos/${driverFile(name)}.png`;
-  img.alt = name;
-  img.loading = 'lazy';
-
-  d.appendChild(img);
-
-  d.onclick = () => {
-    document.querySelectorAll('.card').forEach(c => {
-      c.classList.remove('selected');
-    });
-
-    d.classList.add('selected');
-    selected = name;
-
-    document.getElementById('voteBtn').style.display = 'block';
-  };
-
-  grid.appendChild(d);
-});
+  /* GRID */
+  drivers.forEach(name => {
+    const d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML = `<img src="media/driver-photos/${name}.png">`;
+    d.onclick = () => {
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+      d.classList.add('selected');
+      selected = name;
+      document.getElementById('voteBtn').style.display = 'block';
+    };
+    grid.appendChild(d);
+  });
   
   /* COUNTDOWN */
   function renderCountdown() {
@@ -217,57 +181,36 @@ drivers.forEach(name => {
   
   function renderTower(votes) {
     towerData.innerHTML = '';
+   
+    let entries = drivers.map(name => {
+      return [name, votes[name] || 0];
+    });
 
-    const entries = drivers.map(name => [
-      name,
-      Number(votes[name]) || 0
-    ]);
+    if (!entries.length) return;
 
-    const totalVotes = entries.reduce(
-      (sum, [, count]) => sum + count,
-      0
-    );
+    const totalVotes = entries.reduce((sum, [, count]) => {
+      return sum + (Number(count) || 0);
+    }, 0);
 
     let scaled = entries.map(([name, count]) => {
-      const pct = totalVotes > 0
-        ? (count / totalVotes) * 100
-        : 0;
-
+      const safeCount = Number(count) || 0;
+      let pct = totalVotes > 0 ? (safeCount / totalVotes) * 100 : 0;
+      pct = Math.round(pct * 100) / 100;
       return [name, pct];
     });
 
     const allZero = scaled.every(e => e[1] === 0);
+    if (allZero) scaled.sort(() => Math.random() - 0.5);
+    else scaled.sort((a, b) => b[1] - a[1]);
 
-    if (allZero) {
-      scaled.sort(() => Math.random() - 0.5);
-    } else {
-      scaled.sort((a, b) => b[1] - a[1]);
-    }
-
-    // Dynamically calculate space required for all drivers
-    const rowHeight = 48;
-    const startPosition = 142;
-
-    towerData.style.position = 'relative';
-    towerData.style.height =
-      `${startPosition + scaled.length * rowHeight + 20}px`;
-
-    scaled.forEach(([name, percentage], i) => {
+    scaled.forEach((e, i) => {
       const row = document.createElement('div');
       row.className = 'towerRow';
-
-      row.style.top = `${startPosition + i * rowHeight}px`;
-
-      const img = document.createElement('img');
-      img.src = `media/driver-names/${driverFile(name)}.png`;
-      img.alt = name;
-
-      const pct = document.createElement('span');
-      pct.textContent = `${percentage.toFixed(2)}%`;
-
-      row.appendChild(img);
-      row.appendChild(pct);
-
+      row.style.top = `${142 + i * 54.6}px`;
+      row.innerHTML = `
+        <img src="media/driver-names/${e[0]}.png">
+        <span>${e[1].toFixed(2)}%</span>
+      `;
       towerData.appendChild(row);
     });
   }
