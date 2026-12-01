@@ -6,10 +6,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const shareBtn = document.getElementById('shareBtn');
   
   const drivers = [
-    'jay','jungwon','tzuyu','sana','winter','ning ning','jungkook','jimin',
-    'rose','lisa','anna','ella','ahyeon','chiquita','sullyoon','jiwoo',
-    'chaewon','yunjin','wonyoung','yujin', 'bang chan', 'felix'
+    'jay',
+    'jungwon',
+    'tzuyu',
+    'sana',
+    'winter',
+    'ning ning',
+    'jungkook',
+    'jimin',
+    'rose',
+    'lisa',
+    'anna',
+    'ella',
+    'ahyeon',
+    'chiquita',
+    'sullyoon',
+    'jiwoo',
+    'chaewon',
+    'yunjin',
+    'wonyoung',
+    'yujin',
+    'bang chan',
+    'felix'
   ];
+
+  // Convert display names into image filenames
+  function driverFile(name) {
+    return name.toLowerCase();
+  }
   
   let selected = null;
   
@@ -193,36 +217,57 @@ drivers.forEach(name => {
   
   function renderTower(votes) {
     towerData.innerHTML = '';
-   
-    let entries = drivers.map(name => {
-      return [name, votes[name] || 0];
-    });
 
-    if (!entries.length) return;
+    const entries = drivers.map(name => [
+      name,
+      Number(votes[name]) || 0
+    ]);
 
-    const totalVotes = entries.reduce((sum, [, count]) => {
-      return sum + (Number(count) || 0);
-    }, 0);
+    const totalVotes = entries.reduce(
+      (sum, [, count]) => sum + count,
+      0
+    );
 
     let scaled = entries.map(([name, count]) => {
-      const safeCount = Number(count) || 0;
-      let pct = totalVotes > 0 ? (safeCount / totalVotes) * 100 : 0;
-      pct = Math.round(pct * 100) / 100;
+      const pct = totalVotes > 0
+        ? (count / totalVotes) * 100
+        : 0;
+
       return [name, pct];
     });
 
     const allZero = scaled.every(e => e[1] === 0);
-    if (allZero) scaled.sort(() => Math.random() - 0.5);
-    else scaled.sort((a, b) => b[1] - a[1]);
 
-    scaled.forEach((e, i) => {
+    if (allZero) {
+      scaled.sort(() => Math.random() - 0.5);
+    } else {
+      scaled.sort((a, b) => b[1] - a[1]);
+    }
+
+    // Dynamically calculate space required for all drivers
+    const rowHeight = 48;
+    const startPosition = 142;
+
+    towerData.style.position = 'relative';
+    towerData.style.height =
+      `${startPosition + scaled.length * rowHeight + 20}px`;
+
+    scaled.forEach(([name, percentage], i) => {
       const row = document.createElement('div');
       row.className = 'towerRow';
-      row.style.top = `${142 + i * 54.6}px`;
-      row.innerHTML = `
-        <img src="media/driver-names/${e[0]}.png">
-        <span>${e[1].toFixed(2)}%</span>
-      `;
+
+      row.style.top = `${startPosition + i * rowHeight}px`;
+
+      const img = document.createElement('img');
+      img.src = `media/driver-names/${driverFile(name)}.png`;
+      img.alt = name;
+
+      const pct = document.createElement('span');
+      pct.textContent = `${percentage.toFixed(2)}%`;
+
+      row.appendChild(img);
+      row.appendChild(pct);
+
       towerData.appendChild(row);
     });
   }
