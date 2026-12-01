@@ -1438,7 +1438,7 @@ body {
 
 
 /* =========================================
-   RESPONSIVE — TABLET
+RESPONSIVE  TABLET
 ========================================= */
 
 @media (max-width: 850px) {
@@ -1556,5 +1556,104 @@ body {
   }
 }
 
+
+/* =====================================
+   DRIVER GRID
+===================================== */
+
+#grid {
+  display: grid;
+
+  /* Desktop: 5 columns */
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+
+  width: 100%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+  padding: 0 12px;
+
+  gap: 20px;
+
+  box-sizing: border-box;
+}
+
+/* Individual driver cards */
+.card {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  aspect-ratio: 3 / 4;
+
+  overflow: hidden;
+  cursor: pointer;
+
+  box-sizing: border-box;
+
+  border: 2px solid transparent;
+  border-radius: 8px;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Driver images */
+.card img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Hover */
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* Selected driver */
+.card.selected {
+  border: 3px solid #e10600;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  #grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+  #grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0 10px;
+  }
+
+  .card {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 360px) {
+  #grid {
+    gap: 8px;
+    padding: 0 6px;
+  }
+}
 
 

@@ -22,13 +22,26 @@ document.addEventListener('DOMContentLoaded', () => {
   drivers.forEach(name => {
     const d = document.createElement('div');
     d.className = 'card';
-    d.innerHTML = `<img src="media/driver-photos/${name}.png">`;
+
+    d.innerHTML = `
+      <img
+        src="media/driver-photos/${name}.png"
+        alt="${name}"
+        loading="lazy"
+      >
+    `;
+
     d.onclick = () => {
-      document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+      document.querySelectorAll('.card').forEach(c => {
+        c.classList.remove('selected');
+      });
+
       d.classList.add('selected');
       selected = name;
+
       document.getElementById('voteBtn').style.display = 'block';
     };
+
     grid.appendChild(d);
   });
   
