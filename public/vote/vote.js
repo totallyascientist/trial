@@ -176,23 +176,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const res = await fetch('/stats', { cache: 'no-store' });
     let votes = await res.json();
   
-    const missingDrivers = [
-      'wonhee','minju','ian','stella','jimin','V','gaeul','wonyoung'
-    ];
-  
-    await Promise.all(
-      missingDrivers.map(async (name) => {
-        const key = `vote_${name}`;
-        try {
-          const r = await fetch(`/getVote?key=${encodeURIComponent(key)}`);
-          const v = await r.text();
-          votes[key] = Number(v) || 0;
-        } catch (e) {
-          console.error('Failed to fetch', key);
-        }
-      })
-    );
-
     renderTower(votes);
   }
   
