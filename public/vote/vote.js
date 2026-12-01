@@ -18,19 +18,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const towerCountdown = document.getElementById('towerCountdown');
   const towerData = document.getElementById('towerData');
   
-  /* GRID */
-  drivers.forEach(name => {
-    const d = document.createElement('div');
-    d.className = 'card';
-    d.innerHTML = `<img src="media/driver-photos/${name}.png">`;
-    d.onclick = () => {
-      document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
-      d.classList.add('selected');
-      selected = name;
-      document.getElementById('voteBtn').style.display = 'block';
-    };
-    grid.appendChild(d);
-  });
+/* GRID */
+drivers.forEach(name => {
+  const d = document.createElement('div');
+  d.className = 'card';
+
+  const img = document.createElement('img');
+  img.src = `media/driver-photos/${driverFile(name)}.png`;
+  img.alt = name;
+  img.loading = 'lazy';
+
+  d.appendChild(img);
+
+  d.onclick = () => {
+    document.querySelectorAll('.card').forEach(c => {
+      c.classList.remove('selected');
+    });
+
+    d.classList.add('selected');
+    selected = name;
+
+    document.getElementById('voteBtn').style.display = 'block';
+  };
+
+  grid.appendChild(d);
+});
   
   /* COUNTDOWN */
   function renderCountdown() {
