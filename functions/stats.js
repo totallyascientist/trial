@@ -1,7 +1,7 @@
-const DRIVERS = [
-    'jay','jungwon','tzuyu','sana','winter','ning ning','V','jimin',
-    'rose','lisa','ian','stella','ahyeon','ruka','sullyoon','jiwoo',
-    'minju','wonhee','wonyoung','gaeul'
+  const DRIVERS = [
+    'jay','jungwon','tzuyu','sana','winter','ning ning','jungkook','jimin',
+    'rose','lisa','anna','ella','ahyeon','chiquita','sullyoon','jiwoo',
+    'chaewon','yunjin','wonyoung','yujin', 'bang chan', 'felix'
   ];
 
 export async function onRequestGet({ env }) {
